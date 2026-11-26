@@ -1,15 +1,38 @@
 <div class="container mt-4">
-  <div class="mb-3">
-    <label class="form-label">Nom</label>
-    <input type="text" class="form-control" name="nomProduit" [(ngModel)]="newProduit.nomProduit">
-  </div>
-  <div class="mb-3">
-    <label class="form-label">Prix</label>
-    <input type="number" class="form-control" name="prixProduit" [(ngModel)]="newProduit.prixProduit">
-  </div>
-  <div class="mb-3">
-    <label class="form-label">Date de création</label>
-    <input type="date" class="form-control" name="dateCreation" [(ngModel)]="newProduit.dateCreation">
-  </div>
-  <button class="btn btn-primary" (click)="addProduit()">Ajouter</button>
+  <h2>Ajouter un Produit :</h2>
+
+  <form #f="ngForm" (ngSubmit)="addProduit(f)">
+
+    <div class="mb-3">
+      <label for="nomProduit" class="form-label">Nom</label>
+      <input type="text" id="nomProduit" name="nomProduit" class="form-control"
+             ngModel required>
+      @if (f.submitted && f.controls['nomProduit']?.errors?.['required']) {
+        <div class="text-danger">Le nom est obligatoire.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="prixProduit" class="form-label">Prix</label>
+      <input type="number" id="prixProduit" name="prixProduit" class="form-control"
+             ngModel required min="0">
+      @if (f.submitted && f.controls['prixProduit']?.errors?.['required']) {
+        <div class="text-danger">Le prix est obligatoire.</div>
+      }
+      @if (f.submitted && f.controls['prixProduit']?.errors?.['min']) {
+        <div class="text-danger">Le prix doit être supérieur ou égal à 0.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="dateCreation" class="form-label">Date de création</label>
+      <input type="date" id="dateCreation" name="dateCreation" class="form-control"
+             ngModel required>
+      @if (f.submitted && f.controls['dateCreation']?.errors?.['required']) {
+        <div class="text-danger">La date est obligatoire.</div>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Ajouter</button>
+  </form>
 </div>
